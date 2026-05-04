@@ -1,0 +1,22 @@
+
+# Fracture Classification Dataset Configuration
+path: /kaggle/input/human-bone-fractures-image-dataset/Human Bone Fractures Multi-modal Image Dataset (HBFMID)/Bone Fractures Detection
+train: train/images
+val: valid/images
+test: test/images
+
+# Number of classes
+nc: 10
+
+# Class names
+names:
+  0: Comminuted
+  1: Greenstick
+  2: Healthy
+  3: Linear
+  4: Oblique Displaced
+  5: Oblique
+  6: Segmental
+  7: Spiral
+  8: Transverse Displaced
+  9: Transverse

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bone Fracture Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/script.js" defer></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="title">🦴 Bone Fracture Detection System</h1>
+                <p class="subtitle">AI-Powered Medical Imaging Analysis</p>
+            </div>
+        </header>
+
+        <!-- Upload Section -->
+        <section class="upload-section">
+            <div class="upload-card">
+                <div class="upload-box" id="uploadBox">
+                    <div class="upload-icon">📤</div>
+                    <h2 class="upload-title">Upload X-Ray Image</h2>
+                    <p class="upload-description">Click to browse or drag and drop</p>
+                    <p class="upload-format">Supported formats: JPG, PNG, JPEG</p>
+                </div>
+                <input type="file" id="fileInput" accept="image/jpeg,image/jpg,image/png" hidden>
+                
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <span id="fileName"></span>
+                    <button class="remove-btn" id="removeFile">✕</button>
+                </div>
+                
+                <button class="btn btn-primary" id="analyzeBtn" disabled>
+                    Analyze X-Ray
+                </button>
+                
+                <div class="loader" id="loader" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing image...</p>
+                </div>
+                
+                <div class="error-message" id="errorMessage" style="display: none;"></div>
+            </div>
+        </section>
+        <div id="patientForm" style="display:none; padding:20px; background:#f5f5f5; border-radius:10px;">
+            <h3>Enter Patient Details</h3>
+
+            <input type="text" id="pname" placeholder="Name" /><br><br>
+            <input type="number" id="page" placeholder="Age" /><br><br>
+
+            <select id="psex">
+                <option value="">Select Sex</option>
+                <option>Male</option>
+                <option>Female</option>
+            </select><br><br>
+
+            <input type="text" id="pvillage" placeholder="Village" /><br><br>
+
+            <button onclick="submitPatient()">Continue</button>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-grid">
+                <!-- Left Column: Image Results -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2>📊 Detection Results</h2>
+                    </div>
+                    <div class="result-image-container">
+                        <img id="resultImage" src="" alt="Annotated X-Ray">
+                    </div>
+                </div>
+
+                <!-- Right Column: Detailed Analysis -->
+                <div class="result-card">
+                    <div class="card-header">
+                        <h2>🔍  Findings</h2>
+                        <span class="detection-count" id="detectionCount">0 detections</span>
+                    </div>
+                    <div class="predictions-container" id="predictionsContainer">
+                        <!-- Predictions will be inserted here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Information Cards -->
+            <div class="info-cards" id="infoCards">
+                <!-- Detailed info cards will be inserted here by JavaScript -->
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-secondary" id="analyzeAnother">
+                    📤 Analyze Another Image
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+digraph YOLO_Flowchart {
+	fontsize=12 nodesep=0.4 rankdir=TB ranksep=0.6
+	node [color=black fillcolor=lightgrey shape=box style="rounded,filled"]
+	dataset [label="Raw Dataset"]
+	pre [label="Preprocessing
+- Resize
+- Normalize
+- Augment
+- Format Labels"]
+	split [label="Data Split
+- Train
+- Valid
+- Test"]
+	train [label="Training Phase"]
+	inp [label="Input Image (Train Set)"]
+	backbone [label="Backbone
+C3k2 Blocks → Feature Maps"]
+	neck [label="Neck
+SPPF + C2PSA"]
+	fmaps [label="Feature Maps
+P3 (small)
+P4 (medium)
+P5 (large)"]
+	head [label="Detection Head
+(Box, Class, Confidence)"]
+	loss [label="Loss Calculation"]
+	backprop [label="Backpropagation
+(Update Weights)"]
+	valid [label="Validate on Validation Set
+(Tuning, Early Stop)"]
+	model [label="Final Trained Model"]
+	test [label="Testing Phase
+(Test Set)"]
+	infer [label="Model Inference"]
+	result [label="Results
+- mAP
+- Precision/Recall
+- Confusion Matrix"]
+	dataset -> pre
+	pre -> split
+	split -> train
+	train -> inp
+	inp -> backbone
+	backbone -> neck
+	neck -> fmaps
+	fmaps -> head
+	head -> loss
+	loss -> backprop
+	backprop -> valid
+	valid -> model
+	model -> test
+	test -> infer
+	infer -> result
+}
